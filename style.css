@@ -1,0 +1,845 @@
+/* ===========================
+   General
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+    overflow:hidden;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 60px 70px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 50px 50px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 130px 80px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 90px 10px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 10px 90px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 100px 100px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 30px 60px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 80px 40px, #fff, rgba(255,255,255,0));
+    background-repeat:repeat;
+    background-size:200px 200px;
+    animation:twinkle 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes twinkle{
+    0%, 100%{
+        opacity:0.5;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.container{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    width:100%;
+    z-index:100;
+}
+
+/* ===========================
+   Envelope
+=========================== */
+
+.envelope{
+    position:relative;
+    width:340px;
+    height:230px;
+    background:#2d3561;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+    transition:.4s;
+}
+
+.envelope-back{
+    position:absolute;
+    inset:0;
+    background:#2d3561;
+    border-radius:12px;
+    z-index:1;
+}
+
+.envelope-front{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:55%;
+    background:#1e2749;
+    clip-path:polygon(0 100%,50% 35%,100% 100%);
+    z-index:6;
+}
+
+.envelope:hover{
+    transform:translateY(-5px);
+}
+
+.envelope.gone{
+    opacity:0;
+    visibility:hidden;
+    transform:scale(.82) translateY(20px);
+    pointer-events:none;
+}
+
+.envelope.shake{
+    animation:envelopeShake .25s ease-in-out;
+}
+
+@keyframes envelopeShake{
+    0%, 100%{
+        transform:translateX(0) translateY(0);
+    }
+    20%{
+        transform:translateX(-6px) translateY(-2px);
+    }
+    40%{
+        transform:translateX(6px) translateY(2px);
+    }
+    60%{
+        transform:translateX(-4px) translateY(-1px);
+    }
+    80%{
+        transform:translateX(4px) translateY(1px);
+    }
+}
+
+/* Envelope Flap */
+
+.envelope-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:115px solid #3a4a7a;
+    transform-origin:top;
+    transition:1s ease;
+    z-index:5;
+}
+
+/* ===========================
+   Letter
+=========================== */
+
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:min(760px, calc(100vw - 24px));
+    max-width:calc(100vw - 24px);
+    height:min(90vh, 760px);
+    max-height:min(90vh, 760px);
+    background:#1e1e2e;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 15px 30px rgba(0,0,0,.5);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translate(-50%, -50%) scale(.96);
+    transition:opacity .45s ease, visibility .45s ease, transform .45s ease;
+    z-index:1000;
+}
+
+.letter h1{
+    color:#ff6b9d;
+    margin-bottom:10px;
+}
+
+.letter p{
+    line-height:1.6;
+    color:#e0e0e0;
+}
+
+/* Open Animation */
+
+.open .envelope-flap{
+    transform:rotateX(180deg);
+}
+
+body.revealed .letter{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translate(-50%, -50%) scale(1);
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+body.revealed .letter-paper{
+    opacity:1;
+    padding:30px 28px;
+    justify-content:flex-start;
+}
+
+body.revealed .intro,
+body.revealed .click-text{
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:opacity .35s ease, transform .35s ease;
+}
+
+/* ===========================
+   Photo
+=========================== */
+
+.photo{
+    width:120px;
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid #fff;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+    margin-bottom:15px;
+}
+
+/* ===========================
+   Roses
+=========================== */
+
+.rose{
+    position:fixed;
+    top:50%;
+    width:120px;
+
+    opacity:0;
+
+    transform:translateY(-50%) scale(.6);
+
+    transition:1s ease;
+}
+
+.left{
+    left:50px;
+}
+
+.right{
+    right:50px;
+}
+
+/* Roses appear */
+
+.show .rose{
+    opacity:1;
+    transform:translateY(-50%) scale(1);
+}
+
+/* ===========================
+   Text
+=========================== */
+
+.click-text{
+    margin-top:25px;
+    color:#ff6b9d;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+/* ===========================
+   Canvas
+=========================== */
+
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+}
+/* ===========================
+   Side Panel
+=========================== */
+
+.side-panel{
+    display:none;
+}
+
+/* ===========================
+   Surprise Button Game
+=========================== */
+
+#surpriseBtn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:20;
+    padding:12px 20px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg, #ff5f8f, #ff3d76);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(255,95,143,.25);
+    transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+    user-select:none;
+}
+
+#surpriseBtn.dodging{
+    transform:scale(1.02);
+    box-shadow:0 0 0 4px rgba(255,95,143,.12);
+}
+
+#surpriseBtn.surprise-ready{
+    animation:buttonPulse 1s ease-in-out infinite;
+}
+
+.video-btn{
+    margin-top:auto;
+    margin-bottom:8px;
+    border:none;
+    border-radius:999px;
+    padding:11px 22px;
+    background:linear-gradient(135deg, #ff7aa2, #ff4d87);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 10px 22px rgba(255,95,143,.25);
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.video-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(255,95,143,.35);
+}
+
+.video-popup{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(19, 10, 18, .55);
+    backdrop-filter:blur(4px);
+    opacity:0;
+    visibility:hidden;
+    transition:.35s;
+    z-index:10000;
+}
+
+.video-popup.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.video-popup-card{
+    position:relative;
+    width:min(720px, calc(100vw - 32px));
+    max-width:calc(100vw - 32px);
+    padding:16px;
+    border-radius:24px;
+    background:white;
+    box-shadow:0 24px 70px rgba(0,0,0,.25);
+}
+
+.video-popup-card video{
+    width:100%;
+    max-width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    object-fit:contain;
+    border-radius:16px;
+    display:block;
+    background:#000;
+}
+
+.video-close{
+    position:absolute;
+    top:10px;
+    right:10px;
+    border:none;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#ff5f8f;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+body.message-closing .letter {
+    transform: translate(-50%, -50%) scale(.96);
+    opacity:.7;
+}
+
+body.message-closing .letter-paper {
+    filter: blur(2px);
+    transform:scale(.98);
+}
+
+/* ===========================
+   Shooting Stars
+=========================== */
+
+.shooting-star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:#ffffff;
+    border-radius:50%;
+    box-shadow:0 0 8px #ffffff, 0 0 12px rgba(255,255,255,.8);
+    pointer-events:none;
+    z-index:10;
+}
+
+.shooting-star::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:200px;
+    height:2px;
+    background:linear-gradient(to right, rgba(255,255,255,.8), rgba(255,255,255,0));
+    filter:blur(1px);
+}
+
+@keyframes shootingStar{
+    0%{
+        transform:translate(0, 0) opacity(1);
+    }
+    100%{
+        transform:translate(400px, 400px) opacity(0);
+    }
+}
+
+.star-1{
+    animation:shootingStar1 3s ease-in infinite;
+}
+
+.star-2{
+    animation:shootingStar2 3.5s ease-in infinite;
+}
+
+.star-3{
+    animation:shootingStar3 4s ease-in infinite;
+}
+
+.star-4{
+    animation:shootingStar4 3.2s ease-in infinite;
+}
+
+@keyframes shootingStar1{
+    0%{
+        top:10%;
+        left:5%;
+        opacity:1;
+    }
+    100%{
+        top:50%;
+        left:40%;
+        opacity:0;
+    }
+}
+
+@keyframes shootingStar2{
+    0%{
+        top:15%;
+        right:5%;
+        opacity:1;
+    }
+    100%{
+        top:60%;
+        right:40%;
+        opacity:0;
+    }
+}
+
+@keyframes shootingStar3{
+    0%{
+        top:5%;
+        right:15%;
+        opacity:1;
+    }
+    100%{
+        top:45%;
+        right:50%;
+        opacity:0;
+    }
+}
+
+@keyframes shootingStar4{
+    0%{
+        top:20%;
+        left:10%;
+        opacity:1;
+    }
+    100%{
+        top:55%;
+        left:45%;
+        opacity:0;
+    }
+}
+
+@keyframes buttonPulse{
+    0%, 100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.04);
+    }
+}
+
+/* ===========================
+   Popup
+=========================== */
+
+.popup{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(19, 10, 18, .42);
+    backdrop-filter:blur(4px);
+    opacity:0;
+    visibility:hidden;
+    transition:.35s;
+    z-index:9999;
+}
+
+.popup.active{
+    opacity:1;
+    visibility:visible;
+    animation:overlayPulse .6s ease;
+}
+
+.popup-card{
+    width:360px;
+    max-width:90%;
+    background:linear-gradient(135deg, #fff7fb, #ffeaf2);
+    border:2px solid #ff8fb6;
+    border-radius:24px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 25px 80px rgba(255,95,143,.25);
+    position:relative;
+    overflow:hidden;
+    animation:popup .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.popup-card::before{
+    content:"";
+    position:absolute;
+    inset:-20px;
+    background:radial-gradient(circle at top left, rgba(255,255,255,.75), transparent 55%);
+    pointer-events:none;
+}
+
+.popup-card::after{
+    content:"✨";
+    position:absolute;
+    top:-12px;
+    right:-8px;
+    font-size:28px;
+    animation:sparkle 1.2s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes popup{
+    0%{
+        transform:translateY(25px) scale(.92);
+        opacity:0;
+    }
+    60%{
+        transform:translateY(-6px) scale(1.02);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes sparkle{
+    0%, 100%{
+        transform:scale(.9) rotate(0deg);
+        opacity:.6;
+    }
+    50%{
+        transform:scale(1.2) rotate(12deg);
+        opacity:1;
+    }
+}
+
+@keyframes overlayPulse{
+    0%{
+        background:rgba(19, 10, 18, .15);
+    }
+    100%{
+        background:rgba(19, 10, 18, .42);
+    }
+}
+
+.popup-card h2{
+
+    font-size:50px;
+    margin-bottom:15px;
+
+}
+
+.popup-card p{
+
+    line-height:1.8;
+    color:#555;
+    margin-bottom:20px;
+
+}
+
+.popup-card button{
+    border:none;
+    background:linear-gradient(135deg, #ff5f8f, #ff3d76);
+    color:white;
+    padding:12px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:0 10px 25px rgba(255,95,143,.25);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.popup-card button:hover{
+    background:linear-gradient(135deg, #ff3d76, #ff256f);
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(255,95,143,.35);
+}
+.letter-paper{
+    position:relative;
+    width:100%;
+    height:100%;
+    max-height:100%;
+    min-height:0;
+    padding:25px;
+    overflow-y:auto;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transition:opacity .5s;
+}
+
+.expand .letter-paper{
+
+    opacity:1;
+
+    transition-delay:.5s;
+
+}
+
+.expand .letter-paper{
+
+    opacity:1;
+
+    transition-delay:.5s;
+
+}
+#typed-message{
+    width:100%;
+    max-width:100%;
+    white-space:pre-line;
+    line-height:1.8;
+    color:#555;
+    margin-top:15px;
+    margin-bottom:20px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+.photo{
+
+    width:120px;
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid white;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+/* Side Decorations: ribbons + garlands */
+.side-decor{
+    position:fixed;
+    top:0;
+    bottom:0;
+    width:92px;
+    pointer-events:none;
+    z-index:995;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:18px;
+    padding-top:36px;
+}
+
+.side-decor-left{ left:6px; }
+.side-decor-right{ right:6px; }
+
+.ribbon{
+    width:14px;
+    height:120px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#ff7aa2,#ff4d87);
+    box-shadow:0 10px 20px rgba(255,77,135,.12);
+    transform-origin:center top;
+    opacity:.95;
+}
+
+.ribbon-2{ background:linear-gradient(180deg,#ffd6ea,#ff9fcf); width:10px; height:90px }
+
+.ribbon-1{ animation:ribbonSwing 3.6s ease-in-out infinite; }
+.ribbon-2{ animation:ribbonSwing 4.2s ease-in-out infinite; }
+
+@keyframes ribbonSwing{
+    0%{ transform:rotate(0deg) translateX(0) }
+    50%{ transform:rotate(6deg) translateX(6px) }
+    100%{ transform:rotate(0deg) translateX(0) }
+}
+
+.garland{
+    width:56px;
+    height:18px;
+    border-radius:12px;
+    background:linear-gradient(90deg,#fff9fb, rgba(255,255,255,.85));
+    box-shadow:0 6px 18px rgba(255,95,143,.06) inset;
+    position:relative;
+}
+
+.garland::before{
+    content:"";
+    position:absolute;
+    left:6px;
+    top:50%;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#ff4d87;
+    transform:translateY(-50%);
+    box-shadow:18px 0 0 #ffd6ea, 36px 0 0 #ffb6d0;
+}
+
+.garland-1{ transform:translateY(12px) scale(.98); }
+.garland-2{ transform:translateY(22px) scale(.95); }
+
+/* Small accent confetti along sides (CSS only, for light decoration) */
+.side-decor .confetti-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--confetti, #ffd6ea);
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+    opacity:.95;
+}
+
+@media (max-width:700px){
+    .side-decor{ 
+        display:none;
+    }
+    
+    .envelope{
+        width:280px;
+        height:190px;
+    }
+    
+    .letter{
+        width:calc(100vw - 16px);
+        max-width:calc(100vw - 16px);
+        height:calc(100vh - 32px);
+        max-height:calc(100vh - 32px);
+    }
+    
+    .letter h1{
+        font-size:24px;
+        margin-bottom:8px;
+    }
+    
+    .letter p{
+        font-size:14px;
+        line-height:1.5;
+    }
+    
+    #typed-message{
+        font-size:14px;
+        line-height:1.6;
+        margin-top:12px;
+        margin-bottom:15px;
+    }
+    
+    .letter-paper{
+        padding:20px;
+    }
+    
+    .photo{
+        width:100px;
+        height:100px;
+        border:4px solid #fff;
+        margin-bottom:12px;
+    }
+    
+    .video-btn{
+        padding:10px 18px;
+        font-size:13px;
+        margin-bottom:6px;
+    }
+    
+    .intro{
+        font-size:16px;
+    }
+    
+    .click-text{
+        font-size:13px;
+        margin-top:15px;
+    }
+}

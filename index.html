@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday ❤️</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================
+     Animated Background
+========================== -->
+<div class="background">
+    <div class="gradient"></div>
+    <div class="sparkles"></div>
+    <div class="petals"></div>
+</div>
+
+<!-- =========================
+     Shooting Stars
+========================== -->
+<div class="shooting-star star-1"></div>
+<div class="shooting-star star-2"></div>
+<div class="shooting-star star-3"></div>
+<div class="shooting-star star-4"></div>
+
+<!-- =========================
+     Floating Hearts
+========================== -->
+<div class="hearts"></div>
+
+<!-- =========================
+     Main Container
+========================== -->
+<div class="container">
+
+    <h2 class="intro">
+        Someone left you a special birthday letter...
+    </h2>
+
+    <!-- =====================
+         Envelope
+    ====================== -->
+    <div class="envelope-wrapper">
+
+        <!-- Letter Card -->
+        <div class="letter" id="letterCard">
+
+            <div class="letter-paper">
+
+                <h1>
+                    Happy Birthday!
+                </h1>
+
+                <img src="mu.jpg"
+                     class="photo"
+                     alt="Photo">
+
+                <div id="typed-message"></div>
+
+                <button id="videoBtn" class="video-btn" type="button">
+                    ▶ Watch Surprise Video
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Envelope -->
+        <div class="envelope" id="envelope">
+            <button id="surpriseBtn" type="button">
+                🎁 One More Surprise
+            </button>
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+        </div>
+
+    </div>
+
+    <p class="click-text">
+        Click the envelope ✉️
+    </p>
+
+</div>
+
+<!-- =========================
+     Video Popup
+========================== -->
+<div class="video-popup" id="videoPopup" aria-hidden="true">
+    <div class="video-popup-card">
+        <button class="video-close" id="closeVideo" type="button">✕</button>
+        <video id="surpriseVideo" controls autoplay playsinline>
+            <source src="final.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+<!-- =========================
+     Popup
+========================== -->
+<div class="popup" id="popup">
+
+    <div class="popup-card">
+
+        <h2>❤️</h2>
+
+        <p>
+            Thank you for reading my little gift.
+
+            I hope today gives you countless reasons
+            to smile.
+
+            Happy Birthday!
+        </p>
+
+        <button id="closePopup">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<!-- Music (Optional) -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="bday.mp3" type="audio/mpeg">
+    <!-- Place your birthday song at assets/music.mp3 -->
+</audio>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
